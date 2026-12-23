@@ -75,7 +75,9 @@ class TemplateSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'host_user_id' => 'string',
         'sign_type' => 'string',
         'group_id' => 'string',
-        'group_signers' => '\BoldSign\Model\TemplateGroupSigner[]'
+        'group_signers' => '\BoldSign\Model\TemplateGroupSigner[]',
+        'witnesses' => '\BoldSign\Model\TemplateWitnessDetails[]',
+        'witness_settings' => '\BoldSign\Model\WitnessSettingsDetails'
     ];
 
     /**
@@ -104,7 +106,9 @@ class TemplateSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'host_user_id' => null,
         'sign_type' => null,
         'group_id' => null,
-        'group_signers' => null
+        'group_signers' => null,
+        'witnesses' => null,
+        'witness_settings' => null
     ];
 
     /**
@@ -131,7 +135,9 @@ class TemplateSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'host_user_id' => true,
         'sign_type' => false,
         'group_id' => true,
-        'group_signers' => true
+        'group_signers' => true,
+        'witnesses' => true,
+        'witness_settings' => false
     ];
 
     /**
@@ -238,7 +244,9 @@ class TemplateSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'host_user_id' => 'hostUserId',
         'sign_type' => 'signType',
         'group_id' => 'groupId',
-        'group_signers' => 'groupSigners'
+        'group_signers' => 'groupSigners',
+        'witnesses' => 'witnesses',
+        'witness_settings' => 'witnessSettings'
     ];
 
     /**
@@ -265,7 +273,9 @@ class TemplateSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'host_user_id' => 'setHostUserId',
         'sign_type' => 'setSignType',
         'group_id' => 'setGroupId',
-        'group_signers' => 'setGroupSigners'
+        'group_signers' => 'setGroupSigners',
+        'witnesses' => 'setWitnesses',
+        'witness_settings' => 'setWitnessSettings'
     ];
 
     /**
@@ -292,7 +302,9 @@ class TemplateSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'host_user_id' => 'getHostUserId',
         'sign_type' => 'getSignType',
         'group_id' => 'getGroupId',
-        'group_signers' => 'getGroupSigners'
+        'group_signers' => 'getGroupSigners',
+        'witnesses' => 'getWitnesses',
+        'witness_settings' => 'getWitnessSettings'
     ];
 
     /**
@@ -468,6 +480,8 @@ class TemplateSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('sign_type', $data ?? [], null);
         $this->setIfExists('group_id', $data ?? [], null);
         $this->setIfExists('group_signers', $data ?? [], null);
+        $this->setIfExists('witnesses', $data ?? [], null);
+        $this->setIfExists('witness_settings', $data ?? [], null);
     }
 
     /**
@@ -1179,6 +1193,67 @@ class TemplateSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['group_signers'] = $group_signers;
+
+        return $this;
+    }
+
+    /**
+     * Gets witnesses
+     *
+     * @return \BoldSign\Model\TemplateWitnessDetails[]|null
+     */
+    public function getWitnesses()
+    {
+        return $this->container['witnesses'];
+    }
+
+    /**
+     * Sets witnesses
+     *
+     * @param \BoldSign\Model\TemplateWitnessDetails[]|null $witnesses witnesses
+     *
+     * @return self
+     */
+    public function setWitnesses($witnesses)
+    {
+        if (is_null($witnesses)) {
+            array_push($this->openAPINullablesSetToNull, 'witnesses');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('witnesses', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['witnesses'] = $witnesses;
+
+        return $this;
+    }
+
+    /**
+     * Gets witness_settings
+     *
+     * @return \BoldSign\Model\WitnessSettingsDetails|null
+     */
+    public function getWitnessSettings()
+    {
+        return $this->container['witness_settings'];
+    }
+
+    /**
+     * Sets witness_settings
+     *
+     * @param \BoldSign\Model\WitnessSettingsDetails|null $witness_settings witness_settings
+     *
+     * @return self
+     */
+    public function setWitnessSettings($witness_settings)
+    {
+        if (is_null($witness_settings)) {
+            throw new \InvalidArgumentException('non-nullable witness_settings cannot be null');
+        }
+        $this->container['witness_settings'] = $witness_settings;
 
         return $this;
     }

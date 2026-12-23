@@ -23,5 +23,7 @@ Name | Type | Description | Notes
 **impose_authentication** | **string** |  | [optional]
 **allow_field_configuration** | **bool** |  | [optional]
 **role_index** | **int** |  | [optional]
+**witnesses** | [**\BoldSign\Model\TemplateWitnessWebhookModel[]**](TemplateWitnessWebhookModel.md) |  | [optional]
+**witness_settings** | [**\BoldSign\Model\WitnessSettingsWebhookModel**](WitnessSettingsWebhookModel.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

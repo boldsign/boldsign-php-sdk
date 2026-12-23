@@ -998,7 +998,7 @@ try {
 ## `getEmbeddedSignLink()`
 
 ```php
-getEmbeddedSignLink($document_id, $signer_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url): \BoldSign\Model\EmbeddedSigningLink
+getEmbeddedSignLink($document_id, $signer_email, $witness_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url): \BoldSign\Model\EmbeddedSigningLink
 ```
 
 Get sign link for Embedded Sign.
@@ -1015,13 +1015,14 @@ $config->setApiKey('YOUR_API_KEY');
 $apiInstance = new BoldSign\Api\DocumentApi($config);
 $document_id = 'document_id_example'; // string
 $signer_email = 'signer_email_example'; // string
+$witness_email = 'witness_email_example'; // string
 $country_code = 'country_code_example'; // string
 $phone_number = 'phone_number_example'; // string
 $sign_link_valid_till = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime
 $redirect_url = 'redirect_url_example'; // string
 
 try {
-    $result = $apiInstance->getEmbeddedSignLink($document_id, $signer_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url);
+    $result = $apiInstance->getEmbeddedSignLink($document_id, $signer_email, $witness_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DocumentApi->getEmbeddedSignLink: ', $e->getMessage(), PHP_EOL;
@@ -1034,6 +1035,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **document_id** | **string**|  | |
 | **signer_email** | **string**|  | [optional] |
+| **witness_email** | **string**|  | [optional] |
 | **country_code** | **string**|  | [optional] |
 | **phone_number** | **string**|  | [optional] |
 | **sign_link_valid_till** | **\DateTime**|  | [optional] |

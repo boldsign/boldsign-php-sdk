@@ -82,7 +82,9 @@ class Roles implements ModelInterface, ArrayAccess, \JsonSerializable
         'enable_delete_recipients' => 'bool',
         'recipient_notification_settings' => '\BoldSign\Model\RecipientNotificationSettings',
         'enable_qes' => 'bool',
-        'group_signers' => '\BoldSign\Model\TemplateGroupSigner[]'
+        'group_signers' => '\BoldSign\Model\TemplateGroupSigner[]',
+        'witnesses' => '\BoldSign\Model\TemplateRoleWitness[]',
+        'witness_settings' => '\BoldSign\Model\WitnessSettingsDetails'
     ];
 
     /**
@@ -118,7 +120,9 @@ class Roles implements ModelInterface, ArrayAccess, \JsonSerializable
         'enable_delete_recipients' => null,
         'recipient_notification_settings' => null,
         'enable_qes' => null,
-        'group_signers' => null
+        'group_signers' => null,
+        'witnesses' => null,
+        'witness_settings' => null
     ];
 
     /**
@@ -152,7 +156,9 @@ class Roles implements ModelInterface, ArrayAccess, \JsonSerializable
         'enable_delete_recipients' => false,
         'recipient_notification_settings' => false,
         'enable_qes' => false,
-        'group_signers' => true
+        'group_signers' => true,
+        'witnesses' => true,
+        'witness_settings' => false
     ];
 
     /**
@@ -266,7 +272,9 @@ class Roles implements ModelInterface, ArrayAccess, \JsonSerializable
         'enable_delete_recipients' => 'enableDeleteRecipients',
         'recipient_notification_settings' => 'recipientNotificationSettings',
         'enable_qes' => 'enableQes',
-        'group_signers' => 'groupSigners'
+        'group_signers' => 'groupSigners',
+        'witnesses' => 'witnesses',
+        'witness_settings' => 'witnessSettings'
     ];
 
     /**
@@ -300,7 +308,9 @@ class Roles implements ModelInterface, ArrayAccess, \JsonSerializable
         'enable_delete_recipients' => 'setEnableDeleteRecipients',
         'recipient_notification_settings' => 'setRecipientNotificationSettings',
         'enable_qes' => 'setEnableQes',
-        'group_signers' => 'setGroupSigners'
+        'group_signers' => 'setGroupSigners',
+        'witnesses' => 'setWitnesses',
+        'witness_settings' => 'setWitnessSettings'
     ];
 
     /**
@@ -334,7 +344,9 @@ class Roles implements ModelInterface, ArrayAccess, \JsonSerializable
         'enable_delete_recipients' => 'getEnableDeleteRecipients',
         'recipient_notification_settings' => 'getRecipientNotificationSettings',
         'enable_qes' => 'getEnableQes',
-        'group_signers' => 'getGroupSigners'
+        'group_signers' => 'getGroupSigners',
+        'witnesses' => 'getWitnesses',
+        'witness_settings' => 'getWitnessSettings'
     ];
 
     /**
@@ -600,6 +612,8 @@ class Roles implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('recipient_notification_settings', $data ?? [], null);
         $this->setIfExists('enable_qes', $data ?? [], null);
         $this->setIfExists('group_signers', $data ?? [], null);
+        $this->setIfExists('witnesses', $data ?? [], null);
+        $this->setIfExists('witness_settings', $data ?? [], null);
     }
 
     /**
@@ -1512,6 +1526,67 @@ class Roles implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['group_signers'] = $group_signers;
+
+        return $this;
+    }
+
+    /**
+     * Gets witnesses
+     *
+     * @return \BoldSign\Model\TemplateRoleWitness[]|null
+     */
+    public function getWitnesses()
+    {
+        return $this->container['witnesses'];
+    }
+
+    /**
+     * Sets witnesses
+     *
+     * @param \BoldSign\Model\TemplateRoleWitness[]|null $witnesses witnesses
+     *
+     * @return self
+     */
+    public function setWitnesses($witnesses)
+    {
+        if (is_null($witnesses)) {
+            array_push($this->openAPINullablesSetToNull, 'witnesses');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('witnesses', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['witnesses'] = $witnesses;
+
+        return $this;
+    }
+
+    /**
+     * Gets witness_settings
+     *
+     * @return \BoldSign\Model\WitnessSettingsDetails|null
+     */
+    public function getWitnessSettings()
+    {
+        return $this->container['witness_settings'];
+    }
+
+    /**
+     * Sets witness_settings
+     *
+     * @param \BoldSign\Model\WitnessSettingsDetails|null $witness_settings witness_settings
+     *
+     * @return self
+     */
+    public function setWitnessSettings($witness_settings)
+    {
+        if (is_null($witness_settings)) {
+            throw new \InvalidArgumentException('non-nullable witness_settings cannot be null');
+        }
+        $this->container['witness_settings'] = $witness_settings;
 
         return $this;
     }

@@ -24,5 +24,7 @@ Name | Type | Description | Notes
 **allow_role_delete** | **bool** |  | [optional]
 **recipient_notification_settings** | [**\BoldSign\Model\RecipientNotificationSettings**](RecipientNotificationSettings.md) |  | [optional]
 **enable_qes** | **bool** |  | [optional]
+**witnesses** | [**\BoldSign\Model\DocumentWitness[]**](DocumentWitness.md) |  | [optional]
+**witness_settings** | [**\BoldSign\Model\WitnessSettings**](WitnessSettings.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

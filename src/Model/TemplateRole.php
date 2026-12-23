@@ -76,7 +76,9 @@ class TemplateRole implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_role_edit' => 'bool',
         'allow_role_delete' => 'bool',
         'recipient_notification_settings' => '\BoldSign\Model\RecipientNotificationSettings',
-        'enable_qes' => 'bool'
+        'enable_qes' => 'bool',
+        'witnesses' => '\BoldSign\Model\DocumentWitness[]',
+        'witness_settings' => '\BoldSign\Model\WitnessSettings'
     ];
 
     /**
@@ -106,7 +108,9 @@ class TemplateRole implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_role_edit' => null,
         'allow_role_delete' => null,
         'recipient_notification_settings' => null,
-        'enable_qes' => null
+        'enable_qes' => null,
+        'witnesses' => null,
+        'witness_settings' => null
     ];
 
     /**
@@ -134,7 +138,9 @@ class TemplateRole implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_role_edit' => false,
         'allow_role_delete' => false,
         'recipient_notification_settings' => false,
-        'enable_qes' => true
+        'enable_qes' => true,
+        'witnesses' => true,
+        'witness_settings' => false
     ];
 
     /**
@@ -242,7 +248,9 @@ class TemplateRole implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_role_edit' => 'allowRoleEdit',
         'allow_role_delete' => 'allowRoleDelete',
         'recipient_notification_settings' => 'recipientNotificationSettings',
-        'enable_qes' => 'enableQes'
+        'enable_qes' => 'enableQes',
+        'witnesses' => 'witnesses',
+        'witness_settings' => 'witnessSettings'
     ];
 
     /**
@@ -270,7 +278,9 @@ class TemplateRole implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_role_edit' => 'setAllowRoleEdit',
         'allow_role_delete' => 'setAllowRoleDelete',
         'recipient_notification_settings' => 'setRecipientNotificationSettings',
-        'enable_qes' => 'setEnableQes'
+        'enable_qes' => 'setEnableQes',
+        'witnesses' => 'setWitnesses',
+        'witness_settings' => 'setWitnessSettings'
     ];
 
     /**
@@ -298,7 +308,9 @@ class TemplateRole implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_role_edit' => 'getAllowRoleEdit',
         'allow_role_delete' => 'getAllowRoleDelete',
         'recipient_notification_settings' => 'getRecipientNotificationSettings',
-        'enable_qes' => 'getEnableQes'
+        'enable_qes' => 'getEnableQes',
+        'witnesses' => 'getWitnesses',
+        'witness_settings' => 'getWitnessSettings'
     ];
 
     /**
@@ -558,6 +570,8 @@ class TemplateRole implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('allow_role_delete', $data ?? [], null);
         $this->setIfExists('recipient_notification_settings', $data ?? [], null);
         $this->setIfExists('enable_qes', $data ?? [], null);
+        $this->setIfExists('witnesses', $data ?? [], null);
+        $this->setIfExists('witness_settings', $data ?? [], null);
     }
 
     /**
@@ -674,6 +688,10 @@ class TemplateRole implements ModelInterface, ArrayAccess, \JsonSerializable
                 $this->container['delivery_mode'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['witnesses']) && (count($this->container['witnesses']) > 2)) {
+            $invalidProperties[] = "invalid value for 'witnesses', number of items must be less than or equal to 2.";
         }
 
         return $invalidProperties;
@@ -1365,6 +1383,71 @@ class TemplateRole implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['enable_qes'] = $enable_qes;
+
+        return $this;
+    }
+
+    /**
+     * Gets witnesses
+     *
+     * @return \BoldSign\Model\DocumentWitness[]|null
+     */
+    public function getWitnesses()
+    {
+        return $this->container['witnesses'];
+    }
+
+    /**
+     * Sets witnesses
+     *
+     * @param \BoldSign\Model\DocumentWitness[]|null $witnesses witnesses
+     *
+     * @return self
+     */
+    public function setWitnesses($witnesses)
+    {
+        if (is_null($witnesses)) {
+            array_push($this->openAPINullablesSetToNull, 'witnesses');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('witnesses', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($witnesses) && (count($witnesses) > 2)) {
+            throw new \InvalidArgumentException('invalid value for $witnesses when calling TemplateRole., number of items must be less than or equal to 2.');
+        }
+        $this->container['witnesses'] = $witnesses;
+
+        return $this;
+    }
+
+    /**
+     * Gets witness_settings
+     *
+     * @return \BoldSign\Model\WitnessSettings|null
+     */
+    public function getWitnessSettings()
+    {
+        return $this->container['witness_settings'];
+    }
+
+    /**
+     * Sets witness_settings
+     *
+     * @param \BoldSign\Model\WitnessSettings|null $witness_settings witness_settings
+     *
+     * @return self
+     */
+    public function setWitnessSettings($witness_settings)
+    {
+        if (is_null($witness_settings)) {
+            throw new \InvalidArgumentException('non-nullable witness_settings cannot be null');
+        }
+        $this->container['witness_settings'] = $witness_settings;
 
         return $this;
     }

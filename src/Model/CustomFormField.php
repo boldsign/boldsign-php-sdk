@@ -92,7 +92,11 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
         'restrict_id_prefix_change' => 'bool',
         'background_hex_color' => 'string',
         'resize_option' => 'string',
-        'is_masked' => 'bool'
+        'is_masked' => 'bool',
+        'number_format_settings' => '\BoldSign\Model\NumberFormatSettings',
+        'currency_format_settings' => '\BoldSign\Model\CurrencyFormatSettings',
+        'custom_format_settings' => '\BoldSign\Model\CustomFormatSettings',
+        'formula_format_type' => 'string'
     ];
 
     /**
@@ -138,7 +142,11 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
         'restrict_id_prefix_change' => null,
         'background_hex_color' => null,
         'resize_option' => null,
-        'is_masked' => null
+        'is_masked' => null,
+        'number_format_settings' => null,
+        'currency_format_settings' => null,
+        'custom_format_settings' => null,
+        'formula_format_type' => null
     ];
 
     /**
@@ -182,7 +190,11 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
         'restrict_id_prefix_change' => false,
         'background_hex_color' => true,
         'resize_option' => true,
-        'is_masked' => true
+        'is_masked' => true,
+        'number_format_settings' => false,
+        'currency_format_settings' => false,
+        'custom_format_settings' => false,
+        'formula_format_type' => false
     ];
 
     /**
@@ -306,7 +318,11 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
         'restrict_id_prefix_change' => 'restrictIdPrefixChange',
         'background_hex_color' => 'backgroundHexColor',
         'resize_option' => 'resizeOption',
-        'is_masked' => 'isMasked'
+        'is_masked' => 'isMasked',
+        'number_format_settings' => 'numberFormatSettings',
+        'currency_format_settings' => 'currencyFormatSettings',
+        'custom_format_settings' => 'customFormatSettings',
+        'formula_format_type' => 'formulaFormatType'
     ];
 
     /**
@@ -350,7 +366,11 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
         'restrict_id_prefix_change' => 'setRestrictIdPrefixChange',
         'background_hex_color' => 'setBackgroundHexColor',
         'resize_option' => 'setResizeOption',
-        'is_masked' => 'setIsMasked'
+        'is_masked' => 'setIsMasked',
+        'number_format_settings' => 'setNumberFormatSettings',
+        'currency_format_settings' => 'setCurrencyFormatSettings',
+        'custom_format_settings' => 'setCustomFormatSettings',
+        'formula_format_type' => 'setFormulaFormatType'
     ];
 
     /**
@@ -394,7 +414,11 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
         'restrict_id_prefix_change' => 'getRestrictIdPrefixChange',
         'background_hex_color' => 'getBackgroundHexColor',
         'resize_option' => 'getResizeOption',
-        'is_masked' => 'getIsMasked'
+        'is_masked' => 'getIsMasked',
+        'number_format_settings' => 'getNumberFormatSettings',
+        'currency_format_settings' => 'getCurrencyFormatSettings',
+        'custom_format_settings' => 'getCustomFormatSettings',
+        'formula_format_type' => 'getFormulaFormatType'
     ];
 
     /**
@@ -464,6 +488,7 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
     public const VALIDATION_TYPE_EMAIL_ADDRESS = 'EmailAddress';
     public const VALIDATION_TYPE_CURRENCY = 'Currency';
     public const VALIDATION_TYPE_CUSTOM_REGEX = 'CustomRegex';
+    public const VALIDATION_TYPE_CUSTOM_FORMAT = 'CustomFormat';
     public const TEXT_ALIGN_LEFT = 'Left';
     public const TEXT_ALIGN_CENTER = 'Center';
     public const TEXT_ALIGN_RIGHT = 'Right';
@@ -474,6 +499,10 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
     public const RESIZE_OPTION_GROW_BOTH = 'GrowBoth';
     public const RESIZE_OPTION_FIXED = 'Fixed';
     public const RESIZE_OPTION_AUTO_RESIZE_FONT = 'AutoResizeFont';
+    public const FORMULA_FORMAT_TYPE_NONE = 'None';
+    public const FORMULA_FORMAT_TYPE_NUMBER = 'Number';
+    public const FORMULA_FORMAT_TYPE_DATE_TIME = 'DateTime';
+    public const FORMULA_FORMAT_TYPE_CURRENCY = 'Currency';
 
     /**
      * Gets allowable values of the enum
@@ -531,6 +560,7 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
             self::VALIDATION_TYPE_EMAIL_ADDRESS,
             self::VALIDATION_TYPE_CURRENCY,
             self::VALIDATION_TYPE_CUSTOM_REGEX,
+            self::VALIDATION_TYPE_CUSTOM_FORMAT,
         ];
     }
 
@@ -574,6 +604,21 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
             self::RESIZE_OPTION_GROW_BOTH,
             self::RESIZE_OPTION_FIXED,
             self::RESIZE_OPTION_AUTO_RESIZE_FONT,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getFormulaFormatTypeAllowableValues()
+    {
+        return [
+            self::FORMULA_FORMAT_TYPE_NONE,
+            self::FORMULA_FORMAT_TYPE_NUMBER,
+            self::FORMULA_FORMAT_TYPE_DATE_TIME,
+            self::FORMULA_FORMAT_TYPE_CURRENCY,
         ];
     }
 
@@ -628,6 +673,10 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('background_hex_color', $data ?? [], null);
         $this->setIfExists('resize_option', $data ?? [], null);
         $this->setIfExists('is_masked', $data ?? [], false);
+        $this->setIfExists('number_format_settings', $data ?? [], null);
+        $this->setIfExists('currency_format_settings', $data ?? [], null);
+        $this->setIfExists('custom_format_settings', $data ?? [], null);
+        $this->setIfExists('formula_format_type', $data ?? [], null);
     }
 
     /**
@@ -730,6 +779,15 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'resize_option', must be one of '%s'",
                 $this->container['resize_option'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getFormulaFormatTypeAllowableValues();
+        if (!is_null($this->container['formula_format_type']) && !in_array($this->container['formula_format_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'formula_format_type', must be one of '%s'",
+                $this->container['formula_format_type'],
                 implode("', '", $allowedValues)
             );
         }
@@ -1903,6 +1961,124 @@ class CustomFormField implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['is_masked'] = $is_masked;
+
+        return $this;
+    }
+
+    /**
+     * Gets number_format_settings
+     *
+     * @return \BoldSign\Model\NumberFormatSettings|null
+     */
+    public function getNumberFormatSettings()
+    {
+        return $this->container['number_format_settings'];
+    }
+
+    /**
+     * Sets number_format_settings
+     *
+     * @param \BoldSign\Model\NumberFormatSettings|null $number_format_settings number_format_settings
+     *
+     * @return self
+     */
+    public function setNumberFormatSettings($number_format_settings)
+    {
+        if (is_null($number_format_settings)) {
+            throw new \InvalidArgumentException('non-nullable number_format_settings cannot be null');
+        }
+        $this->container['number_format_settings'] = $number_format_settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency_format_settings
+     *
+     * @return \BoldSign\Model\CurrencyFormatSettings|null
+     */
+    public function getCurrencyFormatSettings()
+    {
+        return $this->container['currency_format_settings'];
+    }
+
+    /**
+     * Sets currency_format_settings
+     *
+     * @param \BoldSign\Model\CurrencyFormatSettings|null $currency_format_settings currency_format_settings
+     *
+     * @return self
+     */
+    public function setCurrencyFormatSettings($currency_format_settings)
+    {
+        if (is_null($currency_format_settings)) {
+            throw new \InvalidArgumentException('non-nullable currency_format_settings cannot be null');
+        }
+        $this->container['currency_format_settings'] = $currency_format_settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets custom_format_settings
+     *
+     * @return \BoldSign\Model\CustomFormatSettings|null
+     */
+    public function getCustomFormatSettings()
+    {
+        return $this->container['custom_format_settings'];
+    }
+
+    /**
+     * Sets custom_format_settings
+     *
+     * @param \BoldSign\Model\CustomFormatSettings|null $custom_format_settings custom_format_settings
+     *
+     * @return self
+     */
+    public function setCustomFormatSettings($custom_format_settings)
+    {
+        if (is_null($custom_format_settings)) {
+            throw new \InvalidArgumentException('non-nullable custom_format_settings cannot be null');
+        }
+        $this->container['custom_format_settings'] = $custom_format_settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets formula_format_type
+     *
+     * @return string|null
+     */
+    public function getFormulaFormatType()
+    {
+        return $this->container['formula_format_type'];
+    }
+
+    /**
+     * Sets formula_format_type
+     *
+     * @param string|null $formula_format_type formula_format_type
+     *
+     * @return self
+     */
+    public function setFormulaFormatType($formula_format_type)
+    {
+        if (is_null($formula_format_type)) {
+            throw new \InvalidArgumentException('non-nullable formula_format_type cannot be null');
+        }
+        $allowedValues = $this->getFormulaFormatTypeAllowableValues();
+        if (!in_array($formula_format_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'formula_format_type', must be one of '%s'",
+                    $formula_format_type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['formula_format_type'] = $formula_format_type;
 
         return $this;
     }

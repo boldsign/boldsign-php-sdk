@@ -31,5 +31,7 @@ Name | Type | Description | Notes
 **last_reminder_sent_on** | **\DateTime** |  | [optional]
 **authentication_retry_count** | **int** |  | [optional]
 **authentication_settings** | [**\BoldSign\Model\SignerAuthenticationWebhookModel**](SignerAuthenticationWebhookModel.md) |  | [optional]
+**witnesses** | [**\BoldSign\Model\DocumentWitnessWebhookModel[]**](DocumentWitnessWebhookModel.md) |  | [optional]
+**witness_settings** | [**\BoldSign\Model\WitnessSettingsWebhookModel**](WitnessSettingsWebhookModel.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

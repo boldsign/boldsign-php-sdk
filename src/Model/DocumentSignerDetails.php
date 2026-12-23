@@ -88,7 +88,9 @@ class DocumentSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'enable_qes' => 'bool',
         'delivery_mode' => 'string',
         'authentication_settings' => '\BoldSign\Model\SignerAuthenticationSettings',
-        'group_signers' => '\BoldSign\Model\GroupSigner[]'
+        'group_signers' => '\BoldSign\Model\GroupSigner[]',
+        'witnesses' => '\BoldSign\Model\DocumentWitnessDetails[]',
+        'witness_settings' => '\BoldSign\Model\WitnessSettingsDetails'
     ];
 
     /**
@@ -130,7 +132,9 @@ class DocumentSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'enable_qes' => null,
         'delivery_mode' => null,
         'authentication_settings' => null,
-        'group_signers' => null
+        'group_signers' => null,
+        'witnesses' => null,
+        'witness_settings' => null
     ];
 
     /**
@@ -170,7 +174,9 @@ class DocumentSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'enable_qes' => true,
         'delivery_mode' => false,
         'authentication_settings' => false,
-        'group_signers' => true
+        'group_signers' => true,
+        'witnesses' => true,
+        'witness_settings' => false
     ];
 
     /**
@@ -290,7 +296,9 @@ class DocumentSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'enable_qes' => 'enableQes',
         'delivery_mode' => 'deliveryMode',
         'authentication_settings' => 'authenticationSettings',
-        'group_signers' => 'groupSigners'
+        'group_signers' => 'groupSigners',
+        'witnesses' => 'witnesses',
+        'witness_settings' => 'witnessSettings'
     ];
 
     /**
@@ -330,7 +338,9 @@ class DocumentSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'enable_qes' => 'setEnableQes',
         'delivery_mode' => 'setDeliveryMode',
         'authentication_settings' => 'setAuthenticationSettings',
-        'group_signers' => 'setGroupSigners'
+        'group_signers' => 'setGroupSigners',
+        'witnesses' => 'setWitnesses',
+        'witness_settings' => 'setWitnessSettings'
     ];
 
     /**
@@ -370,7 +380,9 @@ class DocumentSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         'enable_qes' => 'getEnableQes',
         'delivery_mode' => 'getDeliveryMode',
         'authentication_settings' => 'getAuthenticationSettings',
-        'group_signers' => 'getGroupSigners'
+        'group_signers' => 'getGroupSigners',
+        'witnesses' => 'getWitnesses',
+        'witness_settings' => 'getWitnessSettings'
     ];
 
     /**
@@ -665,6 +677,8 @@ class DocumentSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('delivery_mode', $data ?? [], null);
         $this->setIfExists('authentication_settings', $data ?? [], null);
         $this->setIfExists('group_signers', $data ?? [], null);
+        $this->setIfExists('witnesses', $data ?? [], null);
+        $this->setIfExists('witness_settings', $data ?? [], null);
     }
 
     /**
@@ -1793,6 +1807,67 @@ class DocumentSignerDetails implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['group_signers'] = $group_signers;
+
+        return $this;
+    }
+
+    /**
+     * Gets witnesses
+     *
+     * @return \BoldSign\Model\DocumentWitnessDetails[]|null
+     */
+    public function getWitnesses()
+    {
+        return $this->container['witnesses'];
+    }
+
+    /**
+     * Sets witnesses
+     *
+     * @param \BoldSign\Model\DocumentWitnessDetails[]|null $witnesses witnesses
+     *
+     * @return self
+     */
+    public function setWitnesses($witnesses)
+    {
+        if (is_null($witnesses)) {
+            array_push($this->openAPINullablesSetToNull, 'witnesses');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('witnesses', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['witnesses'] = $witnesses;
+
+        return $this;
+    }
+
+    /**
+     * Gets witness_settings
+     *
+     * @return \BoldSign\Model\WitnessSettingsDetails|null
+     */
+    public function getWitnessSettings()
+    {
+        return $this->container['witness_settings'];
+    }
+
+    /**
+     * Sets witness_settings
+     *
+     * @param \BoldSign\Model\WitnessSettingsDetails|null $witness_settings witness_settings
+     *
+     * @return self
+     */
+    public function setWitnessSettings($witness_settings)
+    {
+        if (is_null($witness_settings)) {
+            throw new \InvalidArgumentException('non-nullable witness_settings cannot be null');
+        }
+        $this->container['witness_settings'] = $witness_settings;
 
         return $this;
     }

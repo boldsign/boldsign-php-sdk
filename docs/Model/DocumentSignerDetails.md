@@ -36,5 +36,7 @@ Name | Type | Description | Notes
 **delivery_mode** | **string** |  | [optional]
 **authentication_settings** | [**\BoldSign\Model\SignerAuthenticationSettings**](SignerAuthenticationSettings.md) |  | [optional]
 **group_signers** | [**\BoldSign\Model\GroupSigner[]**](GroupSigner.md) |  | [optional]
+**witnesses** | [**\BoldSign\Model\DocumentWitnessDetails[]**](DocumentWitnessDetails.md) |  | [optional]
+**witness_settings** | [**\BoldSign\Model\WitnessSettingsDetails**](WitnessSettingsDetails.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

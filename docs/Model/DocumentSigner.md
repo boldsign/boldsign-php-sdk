@@ -29,5 +29,7 @@ Name | Type | Description | Notes
 **authentication_retry_count** | **int** |  | [optional]
 **enable_qes** | **bool** |  | [optional]
 **authentication_settings** | [**\BoldSign\Model\AuthenticationSettings**](AuthenticationSettings.md) |  | [optional]
+**witnesses** | [**\BoldSign\Model\DocumentWitness[]**](DocumentWitness.md) |  | [optional]
+**witness_settings** | [**\BoldSign\Model\WitnessSettings**](WitnessSettings.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

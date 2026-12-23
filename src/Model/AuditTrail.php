@@ -398,6 +398,8 @@ class AuditTrail implements ModelInterface, ArrayAccess, \JsonSerializable
     public const ACTION_KBA_RESET = 'KBAReset';
     public const ACTION_KBA_ADDED = 'KBAAdded';
     public const ACTION_KBA_REMOVED = 'KBARemoved';
+    public const ACTION_WITNESS_ADDED = 'WitnessAdded';
+    public const ACTION_WITNESS_MODIFIED = 'WitnessModified';
 
     /**
      * Gets allowable values of the enum
@@ -493,6 +495,8 @@ class AuditTrail implements ModelInterface, ArrayAccess, \JsonSerializable
             self::ACTION_KBA_RESET,
             self::ACTION_KBA_ADDED,
             self::ACTION_KBA_REMOVED,
+            self::ACTION_WITNESS_ADDED,
+            self::ACTION_WITNESS_MODIFIED,
         ];
     }
 

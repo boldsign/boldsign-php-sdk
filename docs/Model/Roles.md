@@ -30,5 +30,7 @@ Name | Type | Description | Notes
 **recipient_notification_settings** | [**\BoldSign\Model\RecipientNotificationSettings**](RecipientNotificationSettings.md) |  | [optional]
 **enable_qes** | **bool** |  | [optional]
 **group_signers** | [**\BoldSign\Model\TemplateGroupSigner[]**](TemplateGroupSigner.md) |  | [optional]
+**witnesses** | [**\BoldSign\Model\TemplateRoleWitness[]**](TemplateRoleWitness.md) |  | [optional]
+**witness_settings** | [**\BoldSign\Model\WitnessSettingsDetails**](WitnessSettingsDetails.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

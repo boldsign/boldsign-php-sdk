@@ -80,12 +80,16 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
         'offset' => '\BoldSign\Model\TextTagOffset',
         'label' => 'string',
         'tab_index' => 'int',
+        'formula_field_settings' => '\BoldSign\Model\FormulaFieldSettings',
+        'number_format_settings' => '\BoldSign\Model\NumberFormatSettings',
+        'currency_format_settings' => '\BoldSign\Model\CurrencyFormatSettings',
+        'custom_format_settings' => '\BoldSign\Model\CustomFormatSettings',
+        'formula_format_type' => 'string',
         'data_sync_tag' => 'string',
         'text_align' => 'string',
         'text_direction' => 'string',
         'character_spacing' => 'float',
         'character_limit' => 'int',
-        'formula_field_settings' => '\BoldSign\Model\FormulaFieldSettings',
         'resize_option' => 'string',
         'collaboration_settings' => '\BoldSign\Model\CollaborationSettings',
         'is_masked' => 'bool',
@@ -123,12 +127,16 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
         'offset' => null,
         'label' => null,
         'tab_index' => 'int32',
+        'formula_field_settings' => null,
+        'number_format_settings' => null,
+        'currency_format_settings' => null,
+        'custom_format_settings' => null,
+        'formula_format_type' => null,
         'data_sync_tag' => null,
         'text_align' => null,
         'text_direction' => null,
         'character_spacing' => 'float',
         'character_limit' => 'int32',
-        'formula_field_settings' => null,
         'resize_option' => null,
         'collaboration_settings' => null,
         'is_masked' => null,
@@ -164,12 +172,16 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
         'offset' => false,
         'label' => true,
         'tab_index' => true,
+        'formula_field_settings' => false,
+        'number_format_settings' => false,
+        'currency_format_settings' => false,
+        'custom_format_settings' => false,
+        'formula_format_type' => true,
         'data_sync_tag' => true,
         'text_align' => false,
         'text_direction' => false,
         'character_spacing' => false,
         'character_limit' => false,
-        'formula_field_settings' => false,
         'resize_option' => true,
         'collaboration_settings' => false,
         'is_masked' => true,
@@ -285,12 +297,16 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
         'offset' => 'offset',
         'label' => 'label',
         'tab_index' => 'tabIndex',
+        'formula_field_settings' => 'formulaFieldSettings',
+        'number_format_settings' => 'numberFormatSettings',
+        'currency_format_settings' => 'currencyFormatSettings',
+        'custom_format_settings' => 'customFormatSettings',
+        'formula_format_type' => 'formulaFormatType',
         'data_sync_tag' => 'dataSyncTag',
         'text_align' => 'textAlign',
         'text_direction' => 'textDirection',
         'character_spacing' => 'characterSpacing',
         'character_limit' => 'characterLimit',
-        'formula_field_settings' => 'formulaFieldSettings',
         'resize_option' => 'resizeOption',
         'collaboration_settings' => 'collaborationSettings',
         'is_masked' => 'isMasked',
@@ -326,12 +342,16 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
         'offset' => 'setOffset',
         'label' => 'setLabel',
         'tab_index' => 'setTabIndex',
+        'formula_field_settings' => 'setFormulaFieldSettings',
+        'number_format_settings' => 'setNumberFormatSettings',
+        'currency_format_settings' => 'setCurrencyFormatSettings',
+        'custom_format_settings' => 'setCustomFormatSettings',
+        'formula_format_type' => 'setFormulaFormatType',
         'data_sync_tag' => 'setDataSyncTag',
         'text_align' => 'setTextAlign',
         'text_direction' => 'setTextDirection',
         'character_spacing' => 'setCharacterSpacing',
         'character_limit' => 'setCharacterLimit',
-        'formula_field_settings' => 'setFormulaFieldSettings',
         'resize_option' => 'setResizeOption',
         'collaboration_settings' => 'setCollaborationSettings',
         'is_masked' => 'setIsMasked',
@@ -367,12 +387,16 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
         'offset' => 'getOffset',
         'label' => 'getLabel',
         'tab_index' => 'getTabIndex',
+        'formula_field_settings' => 'getFormulaFieldSettings',
+        'number_format_settings' => 'getNumberFormatSettings',
+        'currency_format_settings' => 'getCurrencyFormatSettings',
+        'custom_format_settings' => 'getCustomFormatSettings',
+        'formula_format_type' => 'getFormulaFormatType',
         'data_sync_tag' => 'getDataSyncTag',
         'text_align' => 'getTextAlign',
         'text_direction' => 'getTextDirection',
         'character_spacing' => 'getCharacterSpacing',
         'character_limit' => 'getCharacterLimit',
-        'formula_field_settings' => 'getFormulaFieldSettings',
         'resize_option' => 'getResizeOption',
         'collaboration_settings' => 'getCollaborationSettings',
         'is_masked' => 'getIsMasked',
@@ -436,6 +460,10 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
     public const TYPE_COMPANY = 'Company';
     public const TYPE_FORMULA = 'Formula';
     public const TYPE_DRAWING = 'Drawing';
+    public const FORMULA_FORMAT_TYPE_NONE = 'None';
+    public const FORMULA_FORMAT_TYPE_NUMBER = 'Number';
+    public const FORMULA_FORMAT_TYPE_DATE_TIME = 'DateTime';
+    public const FORMULA_FORMAT_TYPE_CURRENCY = 'Currency';
     public const TEXT_ALIGN_LEFT = 'Left';
     public const TEXT_ALIGN_CENTER = 'Center';
     public const TEXT_ALIGN_RIGHT = 'Right';
@@ -471,6 +499,21 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
             self::TYPE_COMPANY,
             self::TYPE_FORMULA,
             self::TYPE_DRAWING,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getFormulaFormatTypeAllowableValues()
+    {
+        return [
+            self::FORMULA_FORMAT_TYPE_NONE,
+            self::FORMULA_FORMAT_TYPE_NUMBER,
+            self::FORMULA_FORMAT_TYPE_DATE_TIME,
+            self::FORMULA_FORMAT_TYPE_CURRENCY,
         ];
     }
 
@@ -555,12 +598,16 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('offset', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
         $this->setIfExists('tab_index', $data ?? [], null);
+        $this->setIfExists('formula_field_settings', $data ?? [], null);
+        $this->setIfExists('number_format_settings', $data ?? [], null);
+        $this->setIfExists('currency_format_settings', $data ?? [], null);
+        $this->setIfExists('custom_format_settings', $data ?? [], null);
+        $this->setIfExists('formula_format_type', $data ?? [], null);
         $this->setIfExists('data_sync_tag', $data ?? [], null);
         $this->setIfExists('text_align', $data ?? [], null);
         $this->setIfExists('text_direction', $data ?? [], null);
         $this->setIfExists('character_spacing', $data ?? [], null);
         $this->setIfExists('character_limit', $data ?? [], null);
-        $this->setIfExists('formula_field_settings', $data ?? [], null);
         $this->setIfExists('resize_option', $data ?? [], null);
         $this->setIfExists('collaboration_settings', $data ?? [], null);
         $this->setIfExists('is_masked', $data ?? [], false);
@@ -630,6 +677,15 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
 
         if (!is_null($this->container['tab_index']) && ($this->container['tab_index'] < -1)) {
             $invalidProperties[] = "invalid value for 'tab_index', must be bigger than or equal to -1.";
+        }
+
+        $allowedValues = $this->getFormulaFormatTypeAllowableValues();
+        if (!is_null($this->container['formula_format_type']) && !in_array($this->container['formula_format_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'formula_format_type', must be one of '%s'",
+                $this->container['formula_format_type'],
+                implode("', '", $allowedValues)
+            );
         }
 
         $allowedValues = $this->getTextAlignAllowableValues();
@@ -1419,6 +1475,158 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
     }
 
     /**
+     * Gets formula_field_settings
+     *
+     * @return \BoldSign\Model\FormulaFieldSettings|null
+     */
+    public function getFormulaFieldSettings()
+    {
+        return $this->container['formula_field_settings'];
+    }
+
+    /**
+     * Sets formula_field_settings
+     *
+     * @param \BoldSign\Model\FormulaFieldSettings|null $formula_field_settings formula_field_settings
+     *
+     * @return self
+     */
+    public function setFormulaFieldSettings($formula_field_settings)
+    {
+        if (is_null($formula_field_settings)) {
+            throw new \InvalidArgumentException('non-nullable formula_field_settings cannot be null');
+        }
+        $this->container['formula_field_settings'] = $formula_field_settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets number_format_settings
+     *
+     * @return \BoldSign\Model\NumberFormatSettings|null
+     */
+    public function getNumberFormatSettings()
+    {
+        return $this->container['number_format_settings'];
+    }
+
+    /**
+     * Sets number_format_settings
+     *
+     * @param \BoldSign\Model\NumberFormatSettings|null $number_format_settings number_format_settings
+     *
+     * @return self
+     */
+    public function setNumberFormatSettings($number_format_settings)
+    {
+        if (is_null($number_format_settings)) {
+            throw new \InvalidArgumentException('non-nullable number_format_settings cannot be null');
+        }
+        $this->container['number_format_settings'] = $number_format_settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency_format_settings
+     *
+     * @return \BoldSign\Model\CurrencyFormatSettings|null
+     */
+    public function getCurrencyFormatSettings()
+    {
+        return $this->container['currency_format_settings'];
+    }
+
+    /**
+     * Sets currency_format_settings
+     *
+     * @param \BoldSign\Model\CurrencyFormatSettings|null $currency_format_settings currency_format_settings
+     *
+     * @return self
+     */
+    public function setCurrencyFormatSettings($currency_format_settings)
+    {
+        if (is_null($currency_format_settings)) {
+            throw new \InvalidArgumentException('non-nullable currency_format_settings cannot be null');
+        }
+        $this->container['currency_format_settings'] = $currency_format_settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets custom_format_settings
+     *
+     * @return \BoldSign\Model\CustomFormatSettings|null
+     */
+    public function getCustomFormatSettings()
+    {
+        return $this->container['custom_format_settings'];
+    }
+
+    /**
+     * Sets custom_format_settings
+     *
+     * @param \BoldSign\Model\CustomFormatSettings|null $custom_format_settings custom_format_settings
+     *
+     * @return self
+     */
+    public function setCustomFormatSettings($custom_format_settings)
+    {
+        if (is_null($custom_format_settings)) {
+            throw new \InvalidArgumentException('non-nullable custom_format_settings cannot be null');
+        }
+        $this->container['custom_format_settings'] = $custom_format_settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets formula_format_type
+     *
+     * @return string|null
+     */
+    public function getFormulaFormatType()
+    {
+        return $this->container['formula_format_type'];
+    }
+
+    /**
+     * Sets formula_format_type
+     *
+     * @param string|null $formula_format_type formula_format_type
+     *
+     * @return self
+     */
+    public function setFormulaFormatType($formula_format_type)
+    {
+        if (is_null($formula_format_type)) {
+            array_push($this->openAPINullablesSetToNull, 'formula_format_type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('formula_format_type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getFormulaFormatTypeAllowableValues();
+        if (!is_null($formula_format_type) && !in_array($formula_format_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'formula_format_type', must be one of '%s'",
+                    $formula_format_type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['formula_format_type'] = $formula_format_type;
+
+        return $this;
+    }
+
+    /**
      * Gets data_sync_tag
      *
      * @return string|null
@@ -1584,33 +1792,6 @@ class TextTagDefinition implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
 
         $this->container['character_limit'] = $character_limit;
-
-        return $this;
-    }
-
-    /**
-     * Gets formula_field_settings
-     *
-     * @return \BoldSign\Model\FormulaFieldSettings|null
-     */
-    public function getFormulaFieldSettings()
-    {
-        return $this->container['formula_field_settings'];
-    }
-
-    /**
-     * Sets formula_field_settings
-     *
-     * @param \BoldSign\Model\FormulaFieldSettings|null $formula_field_settings formula_field_settings
-     *
-     * @return self
-     */
-    public function setFormulaFieldSettings($formula_field_settings)
-    {
-        if (is_null($formula_field_settings)) {
-            throw new \InvalidArgumentException('non-nullable formula_field_settings cannot be null');
-        }
-        $this->container['formula_field_settings'] = $formula_field_settings;
 
         return $this;
     }

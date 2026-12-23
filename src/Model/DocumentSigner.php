@@ -81,7 +81,9 @@ class DocumentSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'recipient_notification_settings' => '\BoldSign\Model\RecipientNotificationSettings',
         'authentication_retry_count' => 'int',
         'enable_qes' => 'bool',
-        'authentication_settings' => '\BoldSign\Model\AuthenticationSettings'
+        'authentication_settings' => '\BoldSign\Model\AuthenticationSettings',
+        'witnesses' => '\BoldSign\Model\DocumentWitness[]',
+        'witness_settings' => '\BoldSign\Model\WitnessSettings'
     ];
 
     /**
@@ -116,7 +118,9 @@ class DocumentSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'recipient_notification_settings' => null,
         'authentication_retry_count' => 'int32',
         'enable_qes' => null,
-        'authentication_settings' => null
+        'authentication_settings' => null,
+        'witnesses' => null,
+        'witness_settings' => null
     ];
 
     /**
@@ -149,7 +153,9 @@ class DocumentSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'recipient_notification_settings' => false,
         'authentication_retry_count' => true,
         'enable_qes' => true,
-        'authentication_settings' => false
+        'authentication_settings' => false,
+        'witnesses' => true,
+        'witness_settings' => false
     ];
 
     /**
@@ -262,7 +268,9 @@ class DocumentSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'recipient_notification_settings' => 'recipientNotificationSettings',
         'authentication_retry_count' => 'authenticationRetryCount',
         'enable_qes' => 'enableQes',
-        'authentication_settings' => 'authenticationSettings'
+        'authentication_settings' => 'authenticationSettings',
+        'witnesses' => 'witnesses',
+        'witness_settings' => 'witnessSettings'
     ];
 
     /**
@@ -295,7 +303,9 @@ class DocumentSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'recipient_notification_settings' => 'setRecipientNotificationSettings',
         'authentication_retry_count' => 'setAuthenticationRetryCount',
         'enable_qes' => 'setEnableQes',
-        'authentication_settings' => 'setAuthenticationSettings'
+        'authentication_settings' => 'setAuthenticationSettings',
+        'witnesses' => 'setWitnesses',
+        'witness_settings' => 'setWitnessSettings'
     ];
 
     /**
@@ -328,7 +338,9 @@ class DocumentSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'recipient_notification_settings' => 'getRecipientNotificationSettings',
         'authentication_retry_count' => 'getAuthenticationRetryCount',
         'enable_qes' => 'getEnableQes',
-        'authentication_settings' => 'getAuthenticationSettings'
+        'authentication_settings' => 'getAuthenticationSettings',
+        'witnesses' => 'getWitnesses',
+        'witness_settings' => 'getWitnessSettings'
     ];
 
     /**
@@ -593,6 +605,8 @@ class DocumentSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('authentication_retry_count', $data ?? [], null);
         $this->setIfExists('enable_qes', $data ?? [], null);
         $this->setIfExists('authentication_settings', $data ?? [], null);
+        $this->setIfExists('witnesses', $data ?? [], null);
+        $this->setIfExists('witness_settings', $data ?? [], null);
     }
 
     /**
@@ -690,6 +704,10 @@ class DocumentSigner implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['authentication_retry_count']) && ($this->container['authentication_retry_count'] < 1)) {
             $invalidProperties[] = "invalid value for 'authentication_retry_count', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['witnesses']) && (count($this->container['witnesses']) > 2)) {
+            $invalidProperties[] = "invalid value for 'witnesses', number of items must be less than or equal to 2.";
         }
 
         return $invalidProperties;
@@ -1531,6 +1549,71 @@ class DocumentSigner implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable authentication_settings cannot be null');
         }
         $this->container['authentication_settings'] = $authentication_settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets witnesses
+     *
+     * @return \BoldSign\Model\DocumentWitness[]|null
+     */
+    public function getWitnesses()
+    {
+        return $this->container['witnesses'];
+    }
+
+    /**
+     * Sets witnesses
+     *
+     * @param \BoldSign\Model\DocumentWitness[]|null $witnesses witnesses
+     *
+     * @return self
+     */
+    public function setWitnesses($witnesses)
+    {
+        if (is_null($witnesses)) {
+            array_push($this->openAPINullablesSetToNull, 'witnesses');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('witnesses', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($witnesses) && (count($witnesses) > 2)) {
+            throw new \InvalidArgumentException('invalid value for $witnesses when calling DocumentSigner., number of items must be less than or equal to 2.');
+        }
+        $this->container['witnesses'] = $witnesses;
+
+        return $this;
+    }
+
+    /**
+     * Gets witness_settings
+     *
+     * @return \BoldSign\Model\WitnessSettings|null
+     */
+    public function getWitnessSettings()
+    {
+        return $this->container['witness_settings'];
+    }
+
+    /**
+     * Sets witness_settings
+     *
+     * @param \BoldSign\Model\WitnessSettings|null $witness_settings witness_settings
+     *
+     * @return self
+     */
+    public function setWitnessSettings($witness_settings)
+    {
+        if (is_null($witness_settings)) {
+            throw new \InvalidArgumentException('non-nullable witness_settings cannot be null');
+        }
+        $this->container['witness_settings'] = $witness_settings;
 
         return $this;
     }

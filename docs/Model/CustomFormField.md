@@ -40,5 +40,9 @@ Name | Type | Description | Notes
 **background_hex_color** | **string** |  | [optional]
 **resize_option** | **string** |  | [optional]
 **is_masked** | **bool** |  | [optional] [default to false]
+**number_format_settings** | [**\BoldSign\Model\NumberFormatSettings**](NumberFormatSettings.md) |  | [optional]
+**currency_format_settings** | [**\BoldSign\Model\CurrencyFormatSettings**](CurrencyFormatSettings.md) |  | [optional]
+**custom_format_settings** | [**\BoldSign\Model\CustomFormatSettings**](CustomFormatSettings.md) |  | [optional]
+**formula_format_type** | **string** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

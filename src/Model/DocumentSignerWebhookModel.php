@@ -83,7 +83,9 @@ class DocumentSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSe
         'allow_field_configuration' => 'bool',
         'last_reminder_sent_on' => '\DateTime',
         'authentication_retry_count' => 'int',
-        'authentication_settings' => '\BoldSign\Model\SignerAuthenticationWebhookModel'
+        'authentication_settings' => '\BoldSign\Model\SignerAuthenticationWebhookModel',
+        'witnesses' => '\BoldSign\Model\DocumentWitnessWebhookModel[]',
+        'witness_settings' => '\BoldSign\Model\WitnessSettingsWebhookModel'
     ];
 
     /**
@@ -120,7 +122,9 @@ class DocumentSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSe
         'allow_field_configuration' => null,
         'last_reminder_sent_on' => 'date-time',
         'authentication_retry_count' => 'int32',
-        'authentication_settings' => null
+        'authentication_settings' => null,
+        'witnesses' => null,
+        'witness_settings' => null
     ];
 
     /**
@@ -155,7 +159,9 @@ class DocumentSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSe
         'allow_field_configuration' => false,
         'last_reminder_sent_on' => true,
         'authentication_retry_count' => true,
-        'authentication_settings' => false
+        'authentication_settings' => false,
+        'witnesses' => true,
+        'witness_settings' => false
     ];
 
     /**
@@ -270,7 +276,9 @@ class DocumentSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSe
         'allow_field_configuration' => 'allowFieldConfiguration',
         'last_reminder_sent_on' => 'lastReminderSentOn',
         'authentication_retry_count' => 'authenticationRetryCount',
-        'authentication_settings' => 'authenticationSettings'
+        'authentication_settings' => 'authenticationSettings',
+        'witnesses' => 'witnesses',
+        'witness_settings' => 'witnessSettings'
     ];
 
     /**
@@ -305,7 +313,9 @@ class DocumentSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSe
         'allow_field_configuration' => 'setAllowFieldConfiguration',
         'last_reminder_sent_on' => 'setLastReminderSentOn',
         'authentication_retry_count' => 'setAuthenticationRetryCount',
-        'authentication_settings' => 'setAuthenticationSettings'
+        'authentication_settings' => 'setAuthenticationSettings',
+        'witnesses' => 'setWitnesses',
+        'witness_settings' => 'setWitnessSettings'
     ];
 
     /**
@@ -340,7 +350,9 @@ class DocumentSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSe
         'allow_field_configuration' => 'getAllowFieldConfiguration',
         'last_reminder_sent_on' => 'getLastReminderSentOn',
         'authentication_retry_count' => 'getAuthenticationRetryCount',
-        'authentication_settings' => 'getAuthenticationSettings'
+        'authentication_settings' => 'getAuthenticationSettings',
+        'witnesses' => 'getWitnesses',
+        'witness_settings' => 'getWitnessSettings'
     ];
 
     /**
@@ -450,6 +462,8 @@ class DocumentSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('last_reminder_sent_on', $data ?? [], null);
         $this->setIfExists('authentication_retry_count', $data ?? [], null);
         $this->setIfExists('authentication_settings', $data ?? [], null);
+        $this->setIfExists('witnesses', $data ?? [], null);
+        $this->setIfExists('witness_settings', $data ?? [], null);
     }
 
     /**
@@ -1343,6 +1357,67 @@ class DocumentSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable authentication_settings cannot be null');
         }
         $this->container['authentication_settings'] = $authentication_settings;
+
+        return $this;
+    }
+
+    /**
+     * Gets witnesses
+     *
+     * @return \BoldSign\Model\DocumentWitnessWebhookModel[]|null
+     */
+    public function getWitnesses()
+    {
+        return $this->container['witnesses'];
+    }
+
+    /**
+     * Sets witnesses
+     *
+     * @param \BoldSign\Model\DocumentWitnessWebhookModel[]|null $witnesses witnesses
+     *
+     * @return self
+     */
+    public function setWitnesses($witnesses)
+    {
+        if (is_null($witnesses)) {
+            array_push($this->openAPINullablesSetToNull, 'witnesses');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('witnesses', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['witnesses'] = $witnesses;
+
+        return $this;
+    }
+
+    /**
+     * Gets witness_settings
+     *
+     * @return \BoldSign\Model\WitnessSettingsWebhookModel|null
+     */
+    public function getWitnessSettings()
+    {
+        return $this->container['witness_settings'];
+    }
+
+    /**
+     * Sets witness_settings
+     *
+     * @param \BoldSign\Model\WitnessSettingsWebhookModel|null $witness_settings witness_settings
+     *
+     * @return self
+     */
+    public function setWitnessSettings($witness_settings)
+    {
+        if (is_null($witness_settings)) {
+            throw new \InvalidArgumentException('non-nullable witness_settings cannot be null');
+        }
+        $this->container['witness_settings'] = $witness_settings;
 
         return $this;
     }

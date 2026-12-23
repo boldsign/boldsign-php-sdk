@@ -23,5 +23,7 @@ Name | Type | Description | Notes
 **sign_type** | **string** |  | [optional]
 **group_id** | **string** |  | [optional]
 **group_signers** | [**\BoldSign\Model\TemplateGroupSigner[]**](TemplateGroupSigner.md) |  | [optional]
+**witnesses** | [**\BoldSign\Model\TemplateWitnessDetails[]**](TemplateWitnessDetails.md) |  | [optional]
+**witness_settings** | [**\BoldSign\Model\WitnessSettingsDetails**](WitnessSettingsDetails.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

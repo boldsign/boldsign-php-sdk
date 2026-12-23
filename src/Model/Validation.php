@@ -245,6 +245,7 @@ class Validation implements ModelInterface, ArrayAccess, \JsonSerializable
     public const TYPE_CURRENCY = 'Currency';
     public const TYPE_REGEX = 'Regex';
     public const TYPE_NONE = 'None';
+    public const TYPE_CUSTOM_FORMAT = 'CustomFormat';
 
     /**
      * Gets allowable values of the enum
@@ -259,6 +260,7 @@ class Validation implements ModelInterface, ArrayAccess, \JsonSerializable
             self::TYPE_CURRENCY,
             self::TYPE_REGEX,
             self::TYPE_NONE,
+            self::TYPE_CUSTOM_FORMAT,
         ];
     }
 

@@ -60,6 +60,7 @@ class KbaSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSeriali
         'type' => 'string',
         'maximum_retry_count' => 'int',
         'name_matcher' => 'string',
+        'required_personal_details' => 'string[]',
         'status' => 'string'
     ];
 
@@ -74,6 +75,7 @@ class KbaSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSeriali
         'type' => null,
         'maximum_retry_count' => 'int32',
         'name_matcher' => null,
+        'required_personal_details' => null,
         'status' => null
     ];
 
@@ -86,6 +88,7 @@ class KbaSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSeriali
         'type' => true,
         'maximum_retry_count' => true,
         'name_matcher' => true,
+        'required_personal_details' => true,
         'status' => true
     ];
 
@@ -178,6 +181,7 @@ class KbaSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSeriali
         'type' => 'type',
         'maximum_retry_count' => 'maximumRetryCount',
         'name_matcher' => 'nameMatcher',
+        'required_personal_details' => 'requiredPersonalDetails',
         'status' => 'status'
     ];
 
@@ -190,6 +194,7 @@ class KbaSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSeriali
         'type' => 'setType',
         'maximum_retry_count' => 'setMaximumRetryCount',
         'name_matcher' => 'setNameMatcher',
+        'required_personal_details' => 'setRequiredPersonalDetails',
         'status' => 'setStatus'
     ];
 
@@ -202,6 +207,7 @@ class KbaSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSeriali
         'type' => 'getType',
         'maximum_retry_count' => 'getMaximumRetryCount',
         'name_matcher' => 'getNameMatcher',
+        'required_personal_details' => 'getRequiredPersonalDetails',
         'status' => 'getStatus'
     ];
 
@@ -265,6 +271,7 @@ class KbaSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('maximum_retry_count', $data ?? [], null);
         $this->setIfExists('name_matcher', $data ?? [], null);
+        $this->setIfExists('required_personal_details', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
     }
 
@@ -408,6 +415,40 @@ class KbaSignerWebhookModel implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['name_matcher'] = $name_matcher;
+
+        return $this;
+    }
+
+    /**
+     * Gets required_personal_details
+     *
+     * @return string[]|null
+     */
+    public function getRequiredPersonalDetails()
+    {
+        return $this->container['required_personal_details'];
+    }
+
+    /**
+     * Sets required_personal_details
+     *
+     * @param string[]|null $required_personal_details required_personal_details
+     *
+     * @return self
+     */
+    public function setRequiredPersonalDetails($required_personal_details)
+    {
+        if (is_null($required_personal_details)) {
+            array_push($this->openAPINullablesSetToNull, 'required_personal_details');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('required_personal_details', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['required_personal_details'] = $required_personal_details;
 
         return $this;
     }

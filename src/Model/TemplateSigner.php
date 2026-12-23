@@ -75,7 +75,9 @@ class TemplateSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'host_user_id' => 'string',
         'impose_authentication' => 'string',
         'allow_field_configuration' => 'bool',
-        'role_index' => 'int'
+        'role_index' => 'int',
+        'witnesses' => '\BoldSign\Model\TemplateWitnessWebhookModel[]',
+        'witness_settings' => '\BoldSign\Model\WitnessSettingsWebhookModel'
     ];
 
     /**
@@ -104,7 +106,9 @@ class TemplateSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'host_user_id' => null,
         'impose_authentication' => null,
         'allow_field_configuration' => null,
-        'role_index' => 'int32'
+        'role_index' => 'int32',
+        'witnesses' => null,
+        'witness_settings' => null
     ];
 
     /**
@@ -131,7 +135,9 @@ class TemplateSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'host_user_id' => true,
         'impose_authentication' => true,
         'allow_field_configuration' => false,
-        'role_index' => false
+        'role_index' => false,
+        'witnesses' => true,
+        'witness_settings' => false
     ];
 
     /**
@@ -238,7 +244,9 @@ class TemplateSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'host_user_id' => 'hostUserId',
         'impose_authentication' => 'imposeAuthentication',
         'allow_field_configuration' => 'allowFieldConfiguration',
-        'role_index' => 'roleIndex'
+        'role_index' => 'roleIndex',
+        'witnesses' => 'witnesses',
+        'witness_settings' => 'witnessSettings'
     ];
 
     /**
@@ -265,7 +273,9 @@ class TemplateSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'host_user_id' => 'setHostUserId',
         'impose_authentication' => 'setImposeAuthentication',
         'allow_field_configuration' => 'setAllowFieldConfiguration',
-        'role_index' => 'setRoleIndex'
+        'role_index' => 'setRoleIndex',
+        'witnesses' => 'setWitnesses',
+        'witness_settings' => 'setWitnessSettings'
     ];
 
     /**
@@ -292,7 +302,9 @@ class TemplateSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         'host_user_id' => 'getHostUserId',
         'impose_authentication' => 'getImposeAuthentication',
         'allow_field_configuration' => 'getAllowFieldConfiguration',
-        'role_index' => 'getRoleIndex'
+        'role_index' => 'getRoleIndex',
+        'witnesses' => 'getWitnesses',
+        'witness_settings' => 'getWitnessSettings'
     ];
 
     /**
@@ -394,6 +406,8 @@ class TemplateSigner implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('impose_authentication', $data ?? [], null);
         $this->setIfExists('allow_field_configuration', $data ?? [], null);
         $this->setIfExists('role_index', $data ?? [], null);
+        $this->setIfExists('witnesses', $data ?? [], null);
+        $this->setIfExists('witness_settings', $data ?? [], null);
     }
 
     /**
@@ -1050,6 +1064,67 @@ class TemplateSigner implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable role_index cannot be null');
         }
         $this->container['role_index'] = $role_index;
+
+        return $this;
+    }
+
+    /**
+     * Gets witnesses
+     *
+     * @return \BoldSign\Model\TemplateWitnessWebhookModel[]|null
+     */
+    public function getWitnesses()
+    {
+        return $this->container['witnesses'];
+    }
+
+    /**
+     * Sets witnesses
+     *
+     * @param \BoldSign\Model\TemplateWitnessWebhookModel[]|null $witnesses witnesses
+     *
+     * @return self
+     */
+    public function setWitnesses($witnesses)
+    {
+        if (is_null($witnesses)) {
+            array_push($this->openAPINullablesSetToNull, 'witnesses');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('witnesses', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['witnesses'] = $witnesses;
+
+        return $this;
+    }
+
+    /**
+     * Gets witness_settings
+     *
+     * @return \BoldSign\Model\WitnessSettingsWebhookModel|null
+     */
+    public function getWitnessSettings()
+    {
+        return $this->container['witness_settings'];
+    }
+
+    /**
+     * Sets witness_settings
+     *
+     * @param \BoldSign\Model\WitnessSettingsWebhookModel|null $witness_settings witness_settings
+     *
+     * @return self
+     */
+    public function setWitnessSettings($witness_settings)
+    {
+        if (is_null($witness_settings)) {
+            throw new \InvalidArgumentException('non-nullable witness_settings cannot be null');
+        }
+        $this->container['witness_settings'] = $witness_settings;
 
         return $this;
     }

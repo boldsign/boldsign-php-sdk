@@ -7397,6 +7397,7 @@ class DocumentApi
      *
      * @param  string $document_id document_id (required)
      * @param  string $signer_email signer_email (optional)
+     * @param  string $witness_email witness_email (optional)
      * @param  string $country_code country_code (optional)
      * @param  string $phone_number phone_number (optional)
      * @param  \DateTime $sign_link_valid_till sign_link_valid_till (optional)
@@ -7407,9 +7408,9 @@ class DocumentApi
      * @throws \InvalidArgumentException
      * @return \BoldSign\Model\EmbeddedSigningLink|\BoldSign\Model\ErrorResult|\BoldSign\Model\ErrorResult
      */
-    public function getEmbeddedSignLink($document_id, $signer_email = null, $country_code = null, $phone_number = null, $sign_link_valid_till = null, $redirect_url = null, string $contentType = self::contentTypes['getEmbeddedSignLink'][0])
+    public function getEmbeddedSignLink($document_id, $signer_email = null, $witness_email = null, $country_code = null, $phone_number = null, $sign_link_valid_till = null, $redirect_url = null, string $contentType = self::contentTypes['getEmbeddedSignLink'][0])
     {
-        list($response) = $this->getEmbeddedSignLinkWithHttpInfo($document_id, $signer_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url, $contentType);
+        list($response) = $this->getEmbeddedSignLinkWithHttpInfo($document_id, $signer_email, $witness_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url, $contentType);
         return $response;
     }
 
@@ -7420,6 +7421,7 @@ class DocumentApi
      *
      * @param  string $document_id (required)
      * @param  string $signer_email (optional)
+     * @param  string $witness_email (optional)
      * @param  string $country_code (optional)
      * @param  string $phone_number (optional)
      * @param  \DateTime $sign_link_valid_till (optional)
@@ -7430,9 +7432,9 @@ class DocumentApi
      * @throws \InvalidArgumentException
      * @return array of \BoldSign\Model\EmbeddedSigningLink|\BoldSign\Model\ErrorResult|\BoldSign\Model\ErrorResult, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getEmbeddedSignLinkWithHttpInfo($document_id, $signer_email = null, $country_code = null, $phone_number = null, $sign_link_valid_till = null, $redirect_url = null, string $contentType = self::contentTypes['getEmbeddedSignLink'][0])
+    public function getEmbeddedSignLinkWithHttpInfo($document_id, $signer_email = null, $witness_email = null, $country_code = null, $phone_number = null, $sign_link_valid_till = null, $redirect_url = null, string $contentType = self::contentTypes['getEmbeddedSignLink'][0])
     {
-        $request = $this->getEmbeddedSignLinkRequest($document_id, $signer_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url, $contentType);
+        $request = $this->getEmbeddedSignLinkRequest($document_id, $signer_email, $witness_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7619,6 +7621,7 @@ class DocumentApi
      *
      * @param  string $document_id (required)
      * @param  string $signer_email (optional)
+     * @param  string $witness_email (optional)
      * @param  string $country_code (optional)
      * @param  string $phone_number (optional)
      * @param  \DateTime $sign_link_valid_till (optional)
@@ -7628,9 +7631,9 @@ class DocumentApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getEmbeddedSignLinkAsync($document_id, $signer_email = null, $country_code = null, $phone_number = null, $sign_link_valid_till = null, $redirect_url = null, string $contentType = self::contentTypes['getEmbeddedSignLink'][0])
+    public function getEmbeddedSignLinkAsync($document_id, $signer_email = null, $witness_email = null, $country_code = null, $phone_number = null, $sign_link_valid_till = null, $redirect_url = null, string $contentType = self::contentTypes['getEmbeddedSignLink'][0])
     {
-        return $this->getEmbeddedSignLinkAsyncWithHttpInfo($document_id, $signer_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url, $contentType)
+        return $this->getEmbeddedSignLinkAsyncWithHttpInfo($document_id, $signer_email, $witness_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7645,6 +7648,7 @@ class DocumentApi
      *
      * @param  string $document_id (required)
      * @param  string $signer_email (optional)
+     * @param  string $witness_email (optional)
      * @param  string $country_code (optional)
      * @param  string $phone_number (optional)
      * @param  \DateTime $sign_link_valid_till (optional)
@@ -7654,10 +7658,10 @@ class DocumentApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getEmbeddedSignLinkAsyncWithHttpInfo($document_id, $signer_email = null, $country_code = null, $phone_number = null, $sign_link_valid_till = null, $redirect_url = null, string $contentType = self::contentTypes['getEmbeddedSignLink'][0])
+    public function getEmbeddedSignLinkAsyncWithHttpInfo($document_id, $signer_email = null, $witness_email = null, $country_code = null, $phone_number = null, $sign_link_valid_till = null, $redirect_url = null, string $contentType = self::contentTypes['getEmbeddedSignLink'][0])
     {
         $returnType = '\BoldSign\Model\EmbeddedSigningLink';
-        $request = $this->getEmbeddedSignLinkRequest($document_id, $signer_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url, $contentType);
+        $request = $this->getEmbeddedSignLinkRequest($document_id, $signer_email, $witness_email, $country_code, $phone_number, $sign_link_valid_till, $redirect_url, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7700,6 +7704,7 @@ class DocumentApi
      *
      * @param  string $document_id (required)
      * @param  string $signer_email (optional)
+     * @param  string $witness_email (optional)
      * @param  string $country_code (optional)
      * @param  string $phone_number (optional)
      * @param  \DateTime $sign_link_valid_till (optional)
@@ -7709,7 +7714,7 @@ class DocumentApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getEmbeddedSignLinkRequest($document_id, $signer_email = null, $country_code = null, $phone_number = null, $sign_link_valid_till = null, $redirect_url = null, string $contentType = self::contentTypes['getEmbeddedSignLink'][0])
+    public function getEmbeddedSignLinkRequest($document_id, $signer_email = null, $witness_email = null, $country_code = null, $phone_number = null, $sign_link_valid_till = null, $redirect_url = null, string $contentType = self::contentTypes['getEmbeddedSignLink'][0])
     {
 
         // verify the required parameter 'document_id' is set
@@ -7718,6 +7723,7 @@ class DocumentApi
                 'Missing the required parameter $document_id when calling getEmbeddedSignLink'
             );
         }
+
 
 
 
@@ -7745,6 +7751,15 @@ class DocumentApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $signer_email,
             'SignerEmail', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $witness_email,
+            'WitnessEmail', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
